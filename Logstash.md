@@ -1,0 +1,19 @@
+## Installing Logstash
+
+## Configuring a simple pipeline
+
+```
+input{
+    stdin{
+    }
+}
+
+output {
+    stdout{
+    }
+}
+```
+Save this as std-in-out.conf file and execute the following command:
+```
+<LOGSTASH_INSTALL_DIR>/logstash-7.12.0/bin/logstash -f std-in-out.conf
+```
