@@ -1,5 +1,7 @@
 ## Installing Logstash
 
+## Testing it out
+``` <INSTALL_DIR>/logstash-7.12.0/bin/logstash -e "input { stdin { } } output { stdout {} }"```
 ## Configuring a simple pipeline
 
 ```
