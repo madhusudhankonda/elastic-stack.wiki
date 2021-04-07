@@ -1,5 +1,6 @@
 ## Installing Logstash
 
+Download Logstash from here: [Logstash Download](https://www.elastic.co/downloads/logstash) 
 ## Testing it out
 ``` <INSTALL_DIR>/logstash-7.12.0/bin/logstash -e "input { stdin { } } output { stdout {} }"```
 ## Configuring a simple pipeline
