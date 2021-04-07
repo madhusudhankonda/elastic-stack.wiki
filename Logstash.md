@@ -105,3 +105,14 @@ This will printout out out Hello World message with a few additional fields:
     "@timestamp" => 2021-04-07T16:28:45.596Z
 }
 ```
+
+We can another extra fields too, for example, add the following add_field field with the name-value object, as shown below:
+```
+generator {
+  message=>"Hello, World.."
+  count => 2
+  add_field => {
+    "greeting" => "Goodbye, Cruel World"
+  }
+}
+```
