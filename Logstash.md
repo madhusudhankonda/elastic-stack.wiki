@@ -56,4 +56,52 @@ Hello, World
           "host" => "Mac-mini.local"
 }
 ```
-I've entered the "Hello, World" and you can see the output from Logstash printed out as json format to the screen.
+I've entered the "Hello, World" and you can see the output from Logstash printed out as JSON format to the screen.
+
+# Inputs
+
+Logstash provides dozens of input plugins such as file, HTTP, JDBC, JMS, Kafka, RabbitMQ, AWS S3, Salesforce and many others. Let's start working through few inputs in the next few sections.
+
+## Generator Input Plugin
+
+The Generator plugin is the simplest of all, producing events randomly.
+
+Copy the following code snippet into out `firststeps.conf`:
+```
+input {
+    generator {
+        message=>"Hello, World.."
+        count => 20
+    }
+}
+output {
+ stdout {
+     codec => rubydebug
+ }
+}
+```
+We are pumping in 20 "Hello World" messages to the output. 
+
+Execute the following command (I won't be writing this command any more - so keep a note of it - we use it often in this course, so simply I'll say run the logstash going forward)
+
+```
+<LOGSTASH_INSTALL_DIR>/logstash-7.12.0/bin/logstash -f firststeps.conf
+```
+This will printout out out Hello World message with a few additional fields:
+
+```
+{
+          "host" => "Mac-mini.local",
+      "sequence" => 1,
+      "@version" => "1",
+       "message" => "Hello, World..",
+    "@timestamp" => 2021-04-07T16:28:45.597Z
+}
+{
+          "host" => "Mac-mini.local",
+      "sequence" => 0,
+      "@version" => "1",
+       "message" => "Hello, World..",
+    "@timestamp" => 2021-04-07T16:28:45.596Z
+}
+```
